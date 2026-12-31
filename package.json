@@ -1,0 +1,22 @@
+{
+  "name": "interpguard-mcp",
+  "version": "1.0.0",
+  "description": "Deterministic Mechanistic Interpretability, Activation Probe, Sparse Autoencoder (SAE) & Steering Verification Suite and OASIS SARIF 2.1.0 MCP Server for Technical AI Safety.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Nguyen Quang Huy <duongynhi000005@gmail.com>",
+  "homepage": "https://interpguard-mcp.pages.dev",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/duongynhi000006-tech/interpguard-mcp"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "self-test": "node scripts/interpguard_cli.mjs --self-test",
+    "verify-stage": "node scripts/interpguard_cli.mjs --verify-stage",
+    "test": "node --test tests/test_interpguard_clean_public.mjs"
+  },
+  "dependencies": {}
+}

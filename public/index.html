@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>InterpGuard-MCP — Mechanistic Interpretability &amp; Probe Verifier</title>
+  <style>
+    :root { color-scheme: dark; }
+    body { font-family: system-ui, -apple-system, sans-serif; background: #0c0f1d; color: #e5ecf6; margin: 0; padding: 2rem; line-height: 1.6; }
+    main { max-width: 880px; margin: 0 auto; }
+    h1 { font-size: 1.9rem; margin-bottom: 0.4rem; color: #a5b4fc; }
+    .badge { display: inline-block; padding: 0.2rem 0.6rem; border-radius: 999px; background: #1e1b4b; border: 1px solid #818cf8; font-size: 0.85rem; margin-right: 0.4rem; }
+    section { background: #111827; border: 1px solid #1f2937; border-radius: 10px; padding: 1.25rem; margin-top: 1.2rem; }
+    code { background: #0f172a; padding: 0.15rem 0.4rem; border-radius: 4px; color: #c7d2fe; }
+    table { width: 100%; border-collapse: collapse; margin-top: 0.6rem; font-size: 0.92rem; }
+    th, td { text-align: left; padding: 0.45rem 0.5rem; border-bottom: 1px solid #1f2937; }
+    th { color: #c7d2fe; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>InterpGuard-MCP v1.0.0</h1>
+    <p>
+      <span class="badge">Technical AI Safety</span>
+      <span class="badge">16 Deterministic Rules (IG-01..IG-16)</span>
+      <span class="badge">OASIS SARIF 2.1.0</span>
+      <span class="badge">Zero Dependencies</span>
+      <span class="badge">0 Outbound Calls</span>
+    </p>
+    <p>Deterministic mechanistic interpretability, sparse autoencoder (SAE), white-box activation probe, and causal steering verification suite. Detects probe train-test leakage, missing causal ablations, dead-latent SAE collapse, unsafe tensor deserialization, uncalibrated OOD thresholds, and fail-open latent monitors before safety claims reach deployment.</p>
+
+    <section>
+      <h2>Stateless Endpoints</h2>
+      <ul>
+        <li><code>GET /health</code> — Service health, rule count, and strict security metadata</li>
+        <li><code>POST /mcp</code> — Streamable HTTP JSON-RPC 2.0 MCP endpoint (<code>audit_interpretability_pipeline</code>, <code>list_interp_rules</code>, <code>generate_sarif_report</code>)</li>
+        <li><code>GET /.well-known/mcp/server-card.json</code> — Machine-readable MCP Server Card</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Verification Coverage (`IG-01..IG-16`)</h2>
+      <table>
+        <thead>
+          <tr><th>Rule Family</th><th>Scope</th><th>Safety Assurance</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>IG-01..IG-04</code></td><td>Probe split leakage, causal ablation, adaptive evasion, SAE dead latents</td><td>Eliminates spurious safety-detector AUROC claims</td></tr>
+          <tr><td><code>IG-05..IG-08</code></td><td>Steering norm caps, safetensors-only loading, held-out calibration, OOD shift</td><td>Prevents off-manifold regressions &amp; unsafe pickle RCE</td></tr>
+          <tr><td><code>IG-09..IG-12</code></td><td>Read-only layer hooks, auto-interp faithfulness, placebo baselines, token spans</td><td>Preserves clean forward-pass baselines &amp; scientific controls</td></tr>
+          <tr><td><code>IG-13..IG-16</code></td><td>PII/canary redaction, fail-closed NaN monitoring, deterministic seeds, cache caps</td><td>Enforces reproducible, fail-closed white-box monitoring</td></tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+</body>
+</html>

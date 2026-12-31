@@ -1,0 +1,53 @@
+{
+  "schemaVersion": "1.0.0",
+  "name": "InterpGuard-MCP",
+  "version": "1.0.0",
+  "ecosystem": "ai-safety-interpretability",
+  "description": "Deterministic Mechanistic Interpretability, Activation Probe, Sparse Autoencoder (SAE), and Causal Steering Verification Suite with OASIS SARIF 2.1.0 MCP Server.",
+  "license": "MIT",
+  "homepage": "https://interpguard-mcp.pages.dev",
+  "repository": "https://github.com/duongynhi000006-tech/interpguard-mcp",
+  "endpoints": {
+    "mcp": "https://interpguard-mcp.pages.dev/mcp",
+    "health": "https://interpguard-mcp.pages.dev/health"
+  },
+  "protocol": {
+    "transport": "streamable-http-jsonrpc",
+    "jsonrpc": "2.0",
+    "mcpProtocolVersion": "2024-11-05"
+  },
+  "capabilities": {
+    "rulesCount": 16,
+    "ruleIds": [
+      "IG-01",
+      "IG-02",
+      "IG-03",
+      "IG-04",
+      "IG-05",
+      "IG-06",
+      "IG-07",
+      "IG-08",
+      "IG-09",
+      "IG-10",
+      "IG-11",
+      "IG-12",
+      "IG-13",
+      "IG-14",
+      "IG-15",
+      "IG-16"
+    ],
+    "sarifVersion": "2.1.0",
+    "tools": [
+      "audit_interpretability_pipeline",
+      "list_interp_rules",
+      "generate_sarif_report"
+    ]
+  },
+  "security": {
+    "stateless": true,
+    "outboundNetworkCalls": 0,
+    "telemetry": false,
+    "maxPayloadBytes": 65536,
+    "zeroNpmDependencies": true
+  }
+}
